@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestion de Ausencias | Practical Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=29" />
+  </head>
+  <body>
+    <div class="bg-glow bg-glow-left" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-right" aria-hidden="true"></div>
+
+    <div id="login-shell" class="login-shell">
+      <section class="login-card panel">
+        <img
+          id="loginLogo"
+          src="./assets/practical-solutions-logo-dark.png"
+          alt="Practical Solutions"
+          class="brand-logo"
+          data-logo-light="./assets/practical-solutions-logo-light.png"
+          data-logo-dark="./assets/practical-solutions-logo-dark.png"
+        />
+        <div>
+          <p class="eyebrow">ACCESO INTERNO</p>
+          <h1 class="login-title">Gestion de Ausencias</h1>
+        </div>
+        <form id="login-form" class="login-form">
+          <label>
+            Usuario
+            <input id="login-username" type="text" autocomplete="username" required />
+          </label>
+          <label>
+            Password
+            <input id="login-password" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="primary-btn" type="submit">Ingresar</button>
+        </form>
+        <p id="login-error" class="error-copy" hidden></p>
+        <div class="hint-card">
+          <strong>Accesos de prueba</strong>
+          <span>Colaborador: exequiel.vazquez / demo123</span>
+          <span>Coordinador: nicolas.farro / demo123</span>
+        </div>
+      </section>
+    </div>
+
+    <main id="app-shell" class="layout" hidden>
+      <header class="brand-bar">
+        <img
+          id="brandLogo"
+          src="./assets/practical-solutions-logo-dark.png"
+          alt="Practical Solutions"
+          class="brand-logo"
+          data-logo-light="./assets/practical-solutions-logo-light.png"
+          data-logo-dark="./assets/practical-solutions-logo-dark.png"
+        />
+        <div class="top-actions">
+          <nav id="app-nav" class="app-nav" hidden>
+            <button id="nav-home" class="nav-btn is-active" type="button">Inicio</button>
+            <button id="nav-special-days" class="nav-btn" type="button">Dias especiales</button>
+            <button id="nav-collaborators" class="nav-btn" type="button">Colaboradores</button>
+          </nav>
+          <div class="session-card">
+            <strong id="session-name"></strong>
+            <span id="session-role" class="muted"></span>
+          </div>
+          <button id="logoutButton" class="ghost-btn" type="button">Salir</button>
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar tema">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path
+                d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"
+              ></path>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero panel" data-screen="home">
+        <div>
+          <p class="eyebrow" id="hero-eyebrow">PEOPLE OPS</p>
+          <h1 id="hero-title">Solicitudes, aprobaciones y calendario laboral en un solo tablero</h1>
+          <p id="hero-description" class="hero-text">
+            Las personas cargan vacaciones, estudio, medico programado o tramites. Los
+            coordinadores revisan, aprueban y definen feriados, jornadas reducidas y horas de
+            trabajo en dias no laborables.
+          </p>
+        </div>
+      </section>
+
+      <section class="metrics-grid" id="metrics-grid" data-screen="home"></section>
+
+      <section id="panel-request" class="panel" data-screen="home">
+        <div class="panel-title">
+          <h2 id="request-panel-title">Nueva solicitud</h2>
+          <p class="muted" id="request-panel-copy">
+            Cada persona puede registrar dias u horas segun el tipo de licencia.
+          </p>
+        </div>
+
+        <form id="request-form" class="form-grid">
+          <label id="person-field">
+            Persona
+            <select id="personId" required></select>
+          </label>
+          <label id="coordinator-field">
+            Coordinador
+            <select id="coordinatorId" required></select>
+          </label>
+          <label>
+            Tipo
+            <select id="leaveType" required></select>
+          </label>
+          <label>
+            Desde
+            <input id="startDate" type="date" required />
+          </label>
+          <label>
+            Hasta
+            <input id="endDate" type="date" required />
+          </label>
+          <label id="quantity-field">
+            <span id="quantity-label">Cantidad</span>
+            <input id="quantity" type="number" step="0.5" min="0.5" required />
+          </label>
+          <label class="full-span">
+            Motivo o detalle
+            <textarea id="reason" rows="3" placeholder="Ej: vacaciones familiares o turno medico"></textarea>
+          </label>
+          <button class="primary-btn" type="submit">Registrar solicitud</button>
+        </form>
+      </section>
+
+      <section id="panel-requests" class="panel" data-screen="home">
+        <div class="panel-title">
+          <h2 id="requests-panel-title">Solicitudes recientes</h2>
+          <p class="muted" id="requests-panel-copy">Vista operativa para revisar el estado general del equipo.</p>
+        </div>
+        <div id="requests-filters" class="filters-bar">
+          <label id="filter-person-wrap">
+            Persona
+            <select id="filterPerson">
+              <option value="">Todas</option>
+            </select>
+          </label>
+          <label>
+            Estado
+            <select id="filterStatus">
+              <option value="">Todos</option>
+              <option value="pending">Pendiente</option>
+              <option value="approved">Aprobado</option>
+              <option value="rejected">Rechazado</option>
+            </select>
+          </label>
+          <div id="filter-mine-wrap" class="filter-switch">
+            <span>Mis aprobaciones</span>
+            <label class="switch" for="filterMine">
+              <input id="filterMine" type="checkbox" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Persona</th>
+                <th>Tipo</th>
+                <th>Fechas</th>
+                <th>Cantidad</th>
+                <th>Estado</th>
+                <th>Coordinador</th>
+                <th>Motivo</th>
+                <th id="requests-actions-head" hidden>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="requests-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="screen-special-days" data-screen="special-days" hidden>
+        <article id="special-days-panel" class="panel">
+          <div class="panel-title">
+            <h2>Dias especiales</h2>
+            <p class="muted">Configura feriados, jornadas reducidas o dias no laborables.</p>
+          </div>
+
+          <form id="special-day-form" class="form-grid compact-grid">
+            <label>
+              Fecha
+              <input id="specialDate" type="date" required />
+            </label>
+            <label>
+              Nombre
+              <input id="specialName" type="text" placeholder="Ej: Feriado puente" required />
+            </label>
+            <label>
+              Tipo
+              <select id="specialType" required>
+                <option value="holiday">Feriado</option>
+                <option value="non-working">No laborable</option>
+                <option value="reduced">Jornada reducida</option>
+              </select>
+            </label>
+            <label>
+              Jornada (horas)
+              <input id="specialHours" type="number" step="0.5" min="0" max="24" value="0" required />
+            </label>
+            <label class="full-span">
+              Notas
+              <textarea id="specialNotes" rows="2" placeholder="Aclaraciones para el equipo"></textarea>
+            </label>
+            <button class="primary-btn" type="submit">Guardar dia especial</button>
+          </form>
+
+          <div id="special-days-list" class="special-days-list"></div>
+
+        </article>
+
+        <article id="panel-holiday-suggestions" class="panel suggestion-panel">
+          <div class="panel-title suggestion-title">
+            <h2>Sugerencias de feriados</h2>
+            <p class="muted">Mes actual y proximo mes.</p>
+          </div>
+          <div id="holiday-suggestions-list" class="special-days-list"></div>
+        </article>
+      </section>
+
+      <section id="panel-timeline" class="panel" data-screen="home">
+        <div class="panel-title">
+          <h2>Calendario operativo</h2>
+          <p class="muted" id="timeline-copy">Resumen por fecha con ausencias y condiciones de trabajo.</p>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </section>
+
+      <section id="screen-collaborators" class="panel" data-screen="collaborators" hidden>
+        <div class="panel-title">
+          <h2>Colaboradores</h2>
+          <p class="muted">Actualiza el coordinador asignado para cada colaborador.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Colaborador</th>
+                <th>Coordinador asignado</th>
+                <th>Accion</th>
+              </tr>
+            </thead>
+            <tbody id="collaborators-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div id="reject-modal" class="modal-backdrop" hidden>
+      <section class="modal-card panel" role="dialog" aria-modal="true" aria-labelledby="reject-modal-title">
+        <div class="panel-title modal-header">
+          <div>
+            <h2 id="reject-modal-title">Rechazar solicitud</h2>
+            <p class="muted">Agrega un comentario para dejar contexto a la persona solicitante.</p>
+          </div>
+          <button
+            id="reject-modal-close"
+            class="ghost-btn icon-btn"
+            type="button"
+            aria-label="Cerrar popup"
+            title="Cerrar"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <label>
+          Comentario
+          <textarea
+            id="reject-comment"
+            rows="4"
+            placeholder="Ej: esta fecha ya supera la cobertura disponible del equipo"
+          ></textarea>
+        </label>
+        <div class="modal-actions">
+          <button id="reject-cancel" class="ghost-btn" type="button">Cancelar</button>
+          <button id="reject-confirm" class="primary-btn" type="button">Confirmar rechazo</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="delete-special-day-modal" class="modal-backdrop" hidden>
+      <section
+        class="modal-card panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="delete-special-day-title"
+      >
+        <div class="panel-title modal-header">
+          <div>
+            <h2 id="delete-special-day-title">Eliminar dia especial</h2>
+            <p id="delete-special-day-copy" class="muted">
+              Esta accion quitara el dia especial del calendario operativo.
+            </p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="delete-special-day-cancel" class="ghost-btn" type="button">Cancelar</button>
+          <button id="delete-special-day-confirm" class="primary-btn" type="button">Eliminar</button>
+        </div>
+      </section>
+    </div>
+
+    <template id="metric-card-template">
+      <article class="metric-card">
+        <span class="metric-label"></span>
+        <strong class="metric-value"></strong>
+        <span class="metric-helper"></span>
+      </article>
+    </template>
+
+    <script src="./app.js?v=32" defer></script>
+  </body>
+</html>
