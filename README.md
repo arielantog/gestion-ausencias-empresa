@@ -27,7 +27,7 @@ Proyecto interno para registrar y aprobar vacaciones, dias de estudio, medico pr
 6. Levantar en desarrollo:
    - `npm run dev`
 
-Abrir en navegador: `http://localhost:3000`
+Abrir en navegador: `http://localhost:4100`
 
 ## Endpoints
 - `GET /api/health`
